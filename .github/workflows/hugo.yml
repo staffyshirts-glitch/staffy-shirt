@@ -1,0 +1,32 @@
+name: Build Hugo site
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.165.0"
+          extended: false
+
+      - name: Build site
+        run: hugo --gc --minify
+        env:
+          HUGO_ENV: production
+          HUGO_ENABLEGITINFO: "true"
